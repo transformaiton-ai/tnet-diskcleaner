@@ -1,0 +1,19 @@
+{
+  "id": "tnet-diskcleaner",
+  "name": "TNet Disk Cleaner",
+  "version": "1.0.0",
+  "description": "See what's using a drive, clean safe caches with ALO, and restore anything",
+  "repo": "transformaiton-ai/tnet-diskcleaner",
+  "help": "https://www.transformaiton.net/tools/tnet-diskcleaner",
+  "app": "app",
+  "electron": "45.6.0",
+  "iconWin": "build/icon.ico",
+  "iconPng": "build/icon.png",
+  "afterInstall": [
+    "TNet Disk Cleaner is open. ALO, the robot, will walk through the drive with them.",
+    "Pick a drive (C: on Windows) and press Scan. It looks at names and sizes only, never inside files.",
+    "Definitely safe is a pile of caches and temporary files. Nothing is removed until they confirm, and the default is the Recycle Bin or a backup folder.",
+    "Practice mode shows every step without moving a file. Restore brings backups back.",
+    "Help: https://www.transformaiton.net/tools/tnet-diskcleaner"
+  ]
+}

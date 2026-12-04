@@ -1,0 +1,11 @@
+{
+  "name": "tnet-diskcleaner",
+  "productName": "TNet Disk Cleaner",
+  "version": "1.0.0",
+  "description": "A free disk cleaner with ALO: see what's using a drive, clear regenerating caches, and restore anything you backed up. A free tool from Transformaiton.net.",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "author": "Transformaiton (https://www.transformaiton.net)",
+  "homepage": "https://www.transformaiton.net/tools/tnet-diskcleaner"
+}
