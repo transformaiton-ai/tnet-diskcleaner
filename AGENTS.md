@@ -101,3 +101,7 @@ Run setup again (steps 1 to 3). The restore list and settings are kept.
 ## About
 
 Made by [Transformaiton](https://www.transformaiton.net). More free tools: https://www.transformaiton.net/tools
+
+## Desktop updates
+
+For an installed copy with UPDATE beside Help, use that button for normal updates. Older versions or a changed Electron runtime require the standard installer. Release a stable update by increasing both tnet.json and app/package.json to the same numeric major.minor.patch version in one commit on main. Keep app/updater.cjs and the preload button in future versions. Run node --test tests/updater.test.cjs before publishing.

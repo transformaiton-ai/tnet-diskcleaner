@@ -291,7 +291,7 @@ ipcMain.handle('ai-export', () => {
   push();
   return { ok: !!summary, summaryPath: summaryPath(), recommendationsPath: recsPath(), prompt };
 });
-ipcMain.handle('clean', async (_e, body) => {
+ipcMain.handle('clean', guarded(async (_e, body) => {
   const req = body || {};
   const result = await executeCleanup({
     items: Array.isArray(req.items) ? req.items : [],
@@ -319,8 +319,8 @@ ipcMain.handle('clean', async (_e, body) => {
   };
   push();
   return lastClean;
-});
-ipcMain.handle('restore', async (_e, body) => {
+}));
+ipcMain.handle('restore', guarded(async (_e, body) => {
   const req = body || {};
   const result = await executeRestore(manifest, {
     ids: req.ids,
@@ -331,7 +331,7 @@ ipcMain.handle('restore', async (_e, body) => {
   else if ((result.results || []).some((r) => r.status === 'restored')) saveManifest();
   push();
   return result;
-});
+}));
 ipcMain.handle('optimize', async (_e, body) => {
   const req = body || {};
   if (!req.approved) return { ok: false, reason: 'approval-required' };
@@ -380,3 +380,8 @@ if (!tnet.uninstalling) {
 }
 
 app.on('window-all-closed', () => app.quit());
+
+let pendingWrites = 0;
+function guarded(fn) { return async (...args) => { pendingWrites++; try { return await fn(...args); } finally { pendingWrites--; } }; }
+
+require('./updater.cjs').install(() => win, () => scanning || pendingWrites > 0)

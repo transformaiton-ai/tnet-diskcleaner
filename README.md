@@ -56,9 +56,17 @@ Or install it yourself:
 - Leftovers are guessed by comparing folder names with the apps in the Windows uninstall list. If that list can’t be read, nothing is called a leftover.
 - A folder inside another safe folder is counted once.
 
+## Updates
+
+Click **UPDATE** beside Help in the full desktop window. The button turns yellow when a newer version is available. Choose **Update and restart** or **Later**. Finish any active work before restarting.
+
+The installed app checks its public GitHub version on startup and once a day while open. No task content, usage history, scan results or account credentials are sent to GitHub. It downloads app files from one commit and checks their Git blob hashes before replacing the installed copy. Local user data stays in place. The previous app files remain under `~/.transformaiton/updates` for recovery.
+
+Already using an older version without the button? Run the setup command above once. Repeat setup if the shared Electron runtime changes. Browser previews and source checkouts cannot replace local desktop files.
+
 ## Privacy
 
-- The scan stays on your computer. The app makes no network request except the links you click.
+- The scan stays on your computer. The desktop app checks GitHub for updates.
 - No analytics, no tracking, no accounts. No AI API key.
 - The summary for your assistant is metadata: paths, sizes and labels. Not file contents.
 - The only links to us are Help and “Made by TransformAItion”. They open our website in your browser, and only when you click them.
